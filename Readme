@@ -1,0 +1,47 @@
+## การรัน
+
+### แบบเดิม (Jinja HTML)
+```bash
+python app.py
+```
+เปิด http://localhost:8000
+
+### แบบ React (แนะนำ)
+```bash
+# Terminal 1: Backend
+python app.py
+
+# Terminal 2: React Frontend
+cd frontend
+npm install
+npm run dev
+```
+เปิด http://localhost:5173 (React จะ proxy API ไปที่ port 8000)
+
+### Production (ใช้ React Build)
+```bash
+cd frontend && npm run build
+```
+ตั้งค่า `USE_REACT=true` ใน .env แล้วรัน `python app.py` - เปิด http://localhost:8000
+
+
+002034
+
+
+-- 1. ลบข้อมูลในตารางรายการ (ลูก)
+DELETE FROM dbo.BillItems;
+
+-- 2. ลบข้อมูลในตารางการตรวจสอบ (ลูก)
+DELETE FROM dbo.Verifications;
+
+-- 3. ลบข้อมูลในตารางบิล (หลัก)
+DELETE FROM dbo.Bills;
+
+-- ล้างข้อมูลและรีเซ็ตตัวนับ ID
+TRUNCATE TABLE dbo.BillItems;
+TRUNCATE TABLE dbo.Verifications;
+
+-- สำหรับตาราง Bills ถ้ามี Foreign Key อ้างอิงอยู่จะใช้ TRUNCATE ไม่ได้ 
+-- ให้ใช้ DELETE แล้วตามด้วยคำสั่งรีเซ็ต ID ด้านล่างนี้ครับ:
+DELETE FROM dbo.Bills;
+DBCC CHECKIDENT ('dbo.Bills', RESEED, 0);
